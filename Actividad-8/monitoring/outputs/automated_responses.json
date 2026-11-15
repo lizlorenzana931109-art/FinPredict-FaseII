@@ -1,0 +1,15 @@
+[
+  {
+    "incident_id": "INC-43026719",
+    "timestamp": "2026-11-15T18:41:19.846910+00:00",
+    "severity": "CRITICAL",
+    "indicator": "max_psi",
+    "detected_value": 0.40390404183113104,
+    "runbook": "RB01_data_drift.md",
+    "action": "MODEL_REVIEW_REQUESTED",
+    "retraining_required": false,
+    "human_approval_required": true,
+    "status": "PENDING_REVIEW",
+    "execution_status": "SUCCESS"
+  }
+]

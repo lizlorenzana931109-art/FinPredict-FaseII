@@ -1,0 +1,16 @@
+variable,psi,estado
+antiguedad_meses,0.40390404183113104,CRITICAL
+dias_atraso,0.009917892451694226,OK
+porcentaje_pago_3m,0.007739663296319662,OK
+saldo_vencido,0.005175785806431073,OK
+saldo_vencido_mensualidades,0.003934659900315674,OK
+importe_pagado_3m,0.0006033467578671413,OK
+numero_pagos_3m,0.00043613128170643344,OK
+monto_original,0.00022619831492785752,OK
+importe_exigible_3m,0.00016085179306309108,OK
+tasa_interes_anual,0.00013628914714832298,OK
+pago_mensual,0.0001338727529305032,OK
+ingreso_mensual,0.00013132957904705503,OK
+relacion_pago_ingreso,0.00012727456826768996,OK
+plazo_meses,6.913547080717005e-06,OK
+obligaciones_3m,0.0,OK

@@ -1,0 +1,29 @@
+[
+  {
+    "incident_id": "INC-43026719",
+    "timestamp": "2026-11-15T18:36:54.237086+00:00",
+    "indicador": "max_psi",
+    "valor": 0.40390404183113104,
+    "severidad": "CRITICAL",
+    "runbook": "RB01_data_drift.md",
+    "estado": "OPEN"
+  },
+  {
+    "incident_id": "INC-A7A39465",
+    "timestamp": "2026-11-15T18:45:17.352814+00:00",
+    "indicador": "latency_p95_ms",
+    "valor": 605.1644749910338,
+    "severidad": "CRITICAL",
+    "runbook": "RB02_latency.md",
+    "estado": "OPEN"
+  },
+  {
+    "incident_id": "INC-2DCA0C6C",
+    "timestamp": "2026-11-15T18:49:53.328595+00:00",
+    "indicador": "error_budget_consumed_pct",
+    "valor": 150.0,
+    "severidad": "CRITICAL",
+    "runbook": "RB03_error_budget.md",
+    "estado": "OPEN"
+  }
+]

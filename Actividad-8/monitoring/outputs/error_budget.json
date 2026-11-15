@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-11-15T18:49:53.327803+00:00",
+  "scenario": "SIMULATED_ERROR_BUDGET",
+  "total_operations": 1000,
+  "failed_operations": 15,
+  "allowed_failures": 10.0,
+  "observed_error_rate": 0.015,
+  "max_error_rate": 0.01,
+  "budget_consumed_pct": 150.0,
+  "budget_exceeded": true,
+  "severity": "CRITICAL"
+}

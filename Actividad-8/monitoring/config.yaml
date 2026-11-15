@@ -1,0 +1,33 @@
+
+project:
+  name: FinPredict
+  phase: "Actividad 8"
+  environment: simulation
+
+model:
+  type: LogisticRegression
+  threshold: 0.75
+
+monitoring:
+  slo:
+    roc_auc_min: 0.90
+    recall_min: 0.70
+    latency_p95_ms_max: 500
+    psi_max: 0.20
+    availability_min: 0.99
+
+  error_budget:
+    window_requests: 1000
+    max_error_rate: 0.01
+
+  alerts:
+    warning:
+      psi: 0.10
+      latency_p95_ms: 400
+    critical:
+      psi: 0.20
+      latency_p95_ms: 500
+
+  noise_reduction:
+    deduplication_enabled: true
+    cooldown_minutes: 15

@@ -38,3 +38,13 @@ htmlcov/
 
 # Configuración local de Streamlit
 .streamlit/secrets.toml
+
+# MLflow - almacenamiento local
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+mlruns/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc

@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-11-15T18:30:58.486861+00:00",
+  "model_version": "FinPredict-FaseII-v1",
+  "reference_records": 303234,
+  "evaluation_records": 33603,
+  "max_psi": 0.40390404183113104,
+  "critical_variables": 1,
+  "warning_variables": 0
+}

@@ -1,0 +1,6 @@
+2026-11-15 12:01:42,474 | INFO | Inicio monitorizacion | execution_id=54473d19-cb80-4ea0-bb55-d46a30223827 | modelo=FinPredict-FaseII-v1
+2026-11-15 12:02:51,499 | INFO | Inicio monitorizacion | execution_id=769f685c-8f03-4189-8851-104db5209a06 | modelo=FinPredict-FaseII-v1
+2026-11-15 12:02:57,488 | INFO | Fin monitorizacion | execution_id=769f685c-8f03-4189-8851-104db5209a06 | duracion_ms=147.32
+2026-11-15 12:11:54,669 | INFO | Inicio monitorizacion | execution_id=e3ccf17e-bd5f-4c41-82ec-edb6d7a1a6ae | modelo=FinPredict-FaseII-v1
+2026-11-15 12:11:56,300 | INFO | Fin monitorizacion | execution_id=e3ccf17e-bd5f-4c41-82ec-edb6d7a1a6ae | duracion_ms=141.97
+2026-11-15 12:30:58,489 | INFO | Data drift evaluado | max_psi=0.4039 | critical=1 | warning=0

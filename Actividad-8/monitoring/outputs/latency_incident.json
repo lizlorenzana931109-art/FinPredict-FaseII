@@ -1,0 +1,14 @@
+{
+  "simulation_id": "bf87c339-b6ee-42c2-997c-a3441abe2f2e",
+  "timestamp": "2026-11-15T18:45:17.375275+00:00",
+  "model_version": "FinPredict-FaseII-v1",
+  "incident_id": "INC-A7A39465",
+  "incident_type": "LATENCY_SPIKE",
+  "latency_baseline_p95_ms": 4.3169100055820255,
+  "latency_failure_p95_ms": 605.1644749910338,
+  "latency_recovered_p95_ms": 2.6938749899272807,
+  "severity": "CRITICAL",
+  "runbook": "RB02_latency.md",
+  "automated_response": "SIMULATED_DELAY_DISABLED",
+  "recovered_within_slo": true
+}
