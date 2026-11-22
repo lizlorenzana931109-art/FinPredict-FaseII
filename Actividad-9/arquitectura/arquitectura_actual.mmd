@@ -1,0 +1,42 @@
+---
+config:
+  theme: base
+  themeVariables:
+    fontFamily: Arial
+    primaryColor: "#E8F4F8"
+    primaryTextColor: "#15324A"
+    primaryBorderColor: "#0077A8"
+    lineColor: "#168AAD"
+    background: "#FFFFFF"
+---
+flowchart TD
+
+    A["DATOS HIPOTECARIOS<br/>33,603 registros de evaluación"]
+    B["VALIDACIÓN Y PREPARACIÓN<br/>Control de calidad de datos"]
+    C["PIPELINE FINPREDICT<br/>Preprocesamiento"]
+    D["MODELO PREDICTIVO<br/>Regresión Logística"]
+    E["INFERENCIA BATCH<br/>132 lotes evaluados"]
+    F["RESULTADOS<br/>Predicción de incumplimiento a 90 días"]
+    G["MONITOREO OPERACIONAL<br/>Evaluación simulada"]
+    H["MÉTRICAS Y DRIFT<br/>ROC-AUC: 0.9248<br/>PSI crítico: 0.4039"]
+    I["PRUEBAS DE RESILIENCIA<br/>Simulación de incidentes y recuperación"]
+
+    A --> B --> C --> D --> E --> F
+    E --> G
+    F --> G
+    G --> H
+    G --> I
+
+    classDef datos fill:#E8F4F8,stroke:#168AAD,stroke-width:2px,color:#15324A
+    classDef proceso fill:#D7F3EE,stroke:#008F83,stroke-width:2px,color:#15324A
+    classDef modelo fill:#15324A,stroke:#15324A,stroke-width:2px,color:#FFFFFF
+    classDef resultado fill:#E7E8FA,stroke:#6467B5,stroke-width:2px,color:#25306B
+    classDef monitoreo fill:#FFF2D9,stroke:#E5A23B,stroke-width:2px,color:#6D470B
+
+    class A datos
+    class B,C,E proceso
+    class D modelo
+    class F resultado
+    class G,H,I monitoreo
+
+    linkStyle default stroke:#168AAD,stroke-width:2px

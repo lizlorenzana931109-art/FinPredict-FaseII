@@ -1,0 +1,94 @@
+---
+config:
+  theme: base
+  themeVariables:
+    fontFamily: Arial
+    background: "#FFFFFF"
+    lineColor: "#168AAD"
+---
+flowchart TB
+
+    subgraph ONLINE["01 · INFERENCIA ONLINE"]
+        direction LR
+        A["Analista autorizado<br/>Consulta de contrato"]
+        B["Amazon API Gateway<br/>API de consulta"]
+        C["VPC Link + ALB<br/>Enrutamiento privado"]
+        D["Amazon ECS + Fargate<br/>Modelo FinPredict<br/>Regresión Logística"]
+        E[("Amazon DynamoDB<br/>Variables del contrato")]
+        F["Predicción inmediata<br/>Riesgo de incumplimiento a 90 días"]
+
+        A --> B --> C --> D
+        D --> E
+        E --> D
+        D --> F
+    end
+
+    subgraph DATOS["02 · ACTUALIZACIÓN DE DATOS"]
+        direction LR
+        G[("Amazon S3<br/>Datos corporativos disponibles")]
+        H["Amazon Athena<br/>SQL histórico inicial: 5 años<br/>Incrementales mensuales"]
+        I[("Amazon S3<br/>Histórico consolidado<br/>Parquet")]
+        J["AWS Glue<br/>Preparación de variables"]
+        K["Actualización controlada<br/>de variables operativas"]
+
+        G --> H --> I --> J --> K
+    end
+
+    subgraph ENTRENAMIENTO["03 · EVALUACIÓN Y REENTRENAMIENTO"]
+        direction LR
+        L["Amazon EventBridge<br/>Programación mensual"]
+        M["AWS Step Functions<br/>Orquestación"]
+        N["Evaluación de calidad<br/>Drift y desempeño"]
+        O{"¿Reentrenar?"}
+        P["Entrenamiento y validación<br/>Modelo candidato"]
+        Q{"¿Aprobado?"}
+        R[("Amazon S3<br/>Modelo versionado")]
+
+        L --> M
+        M --> H
+        M --> N
+        N --> O
+        O -->|"Sí"| P
+        P --> Q
+        Q -->|"Sí"| R
+        O -->|"No"| S["Conservar modelo vigente"]
+        Q -->|"No"| S
+    end
+
+    subgraph GOBIERNO["04 · OBSERVABILIDAD Y GOBERNANZA"]
+        direction LR
+        T["Amazon CloudWatch<br/>Latencia, errores y alertas"]
+        U["AWS Cost Explorer<br/>Costos FinOps"]
+        V["AWS IAM + KMS<br/>Accesos y cifrado"]
+        W["Responsible AI<br/>Fairness, trazabilidad<br/>y explicabilidad"]
+    end
+
+    K --> E
+    J --> N
+    I --> P
+    R -.->|"Despliegue controlado"| D
+
+    D -.-> T
+    M -.-> T
+    D -.-> U
+    M -.-> U
+    F -.-> W
+    N -.-> W
+    R -.-> W
+
+    classDef datos fill:#E8F4F8,stroke:#168AAD,stroke-width:2px,color:#15324A
+    classDef proceso fill:#D7F3EE,stroke:#008F83,stroke-width:2px,color:#15324A
+    classDef modelo fill:#15324A,stroke:#15324A,stroke-width:2px,color:#FFFFFF
+    classDef resultado fill:#E7E8FA,stroke:#6467B5,stroke-width:2px,color:#25306B
+    classDef monitoreo fill:#FFF2D9,stroke:#E5A23B,stroke-width:2px,color:#6D470B
+
+    class A,B,C,G,H,I,E datos
+    class J,K,L,M,N,P proceso
+    class D modelo
+    class F,R,S resultado
+    class O,Q,T,U,V,W monitoreo
+
+    style ONLINE fill:#F7FAFC,stroke:#168AAD,stroke-width:2px
+    style DATOS fill:#F7FAFC,stroke:#008F83,stroke-width:2px
+    style ENTRENAMIENTO fill:#F7FAFC,stroke:#6467B5,stroke-width:2px
+    style GOBIERNO fill:#F7FAFC,stroke:#E5A23B,stroke-width:2px
