@@ -132,16 +132,24 @@ jobs:
       - name: Smoke Test - FastAPI
         run: |
           curl --fail --silent --show-error \
-            --retry 30 --retry-delay 2 \
-            --retry-connrefused --max-time 10 \
+            --retry 30 \
+            --retry-delay 2 \
+            --retry-all-errors \
+            --connect-timeout 5 \
+            --max-time 10 \
+            --retry-max-time 120 \
             http://127.0.0.1:8002/health \
             | tee reports/api_health.json
 
       - name: Smoke Test - Streamlit
         run: |
           curl --fail --silent --show-error \
-            --retry 30 --retry-delay 2 \
-            --retry-connrefused --max-time 10 \
+            --retry 30 \
+            --retry-delay 2 \
+            --retry-all-errors \
+            --connect-timeout 5 \
+            --max-time 10 \
+            --retry-max-time 120 \
             http://127.0.0.1:8502/_stcore/health \
             | tee reports/frontend_health.log
 
