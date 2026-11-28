@@ -1,0 +1,8 @@
+{
+  "version_modelo": "FinPredict-FaseII-v1",
+  "threshold": 0.75,
+  "variables_predictoras": 15,
+  "sha256": "6402fab202a1c2537a09e0cb55375bb5c71a5292cf1e4a4d02424729ac05513a",
+  "git_commit": "0bcf3554ee21fe8eb51546e3312010ffdf1521fc",
+  "run_id": "46184049144"
+}

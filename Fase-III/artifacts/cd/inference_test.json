@@ -1,0 +1,7 @@
+{
+  "probabilidad_incumplimiento": 0.054075,
+  "clasificacion": 0,
+  "nivel_riesgo": "BAJO",
+  "threshold": 0.75,
+  "version_modelo": "FinPredict-FaseII-v1"
+}
