@@ -48,3 +48,8 @@ mlruns/
 # Archivos temporales de Python
 __pycache__/
 *.pyc
+# FinPredict Fase III - Video de entrevista
+/Fase-III/entrevista/FinPredict_Entrevista_Profesional.mp4
+
+# Presentacion grabada de la entrevista profesional
+/Fase-III/entrevista/FinPredict_Entrevista_Profesional.pptx
